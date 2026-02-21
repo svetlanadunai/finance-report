@@ -1,0 +1,466 @@
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INTECH construction | Реставрация и строительство</title>
+  <!-- Inter font — современный деловой стиль -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #0b1c26;  /* глубокий тёмный фон для яркости */
+      color: #e7edf2;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* яркий градиентный фон для некоторых секций */
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-light {
+      background: linear-gradient(145deg, #112b36 0%, #0a202b 100%);
+      border-radius: 60px 60px 0 0;
+      margin: 30px 0;
+    }
+
+    /* 1. градиентный заголовок с прозрачностью (яркий + деловой) */
+    .gradient-title {
+      font-size: clamp(2.4rem, 9vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(125deg, #f6e7c5 0%, #86c8da 45%, #d2a24c 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .subhead {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #b2d1dd;
+      border-left: 5px solid #e2b152;
+      padding-left: 1.8rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    /* карточки навыков с анимацией */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin: 50px 0 60px;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 215, 150, 0.2);
+      padding: 34px 22px;
+      border-radius: 38px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #e2b152;
+      background: rgba(20, 50, 65, 0.8);
+      box-shadow: 0 30px 45px -12px #d4a13e60;
+    }
+
+    .skill-icon {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      filter: drop-shadow(0 0 8px #c79a3e);
+    }
+
+    .skill-card h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #f2e0b0;
+    }
+
+    .skill-card p {
+      font-size: 1rem;
+      color: #bfd7e3;
+      margin-top: 12px;
+    }
+
+    /* 4. кейсы в выделенных блоках */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 35px;
+      margin: 50px 0;
+    }
+
+    .case-block {
+      background: rgba(18, 40, 50, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 35px 30px;
+      border-radius: 38px;
+      border: 1px solid #c9a45360;
+      box-shadow: 0 20px 35px -10px #00000080;
+      transition: 0.25s;
+    }
+
+    .case-block:hover {
+      border-color: #e9bc6e;
+      background: #14323f;
+    }
+
+    .case-block h4 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #eeddaa;
+      line-height: 1.2;
+      margin: 12px 0 10px;
+    }
+
+    .case-block p {
+      color: #cbdbe6;
+      margin-top: 18px;
+      border-top: 2px dashed #b1944b;
+      padding-top: 18px;
+      font-size: 1.05rem;
+    }
+
+    .badge-case {
+      background: #c9a148;
+      color: #0f1d26;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 18px;
+      border-radius: 40px;
+      letter-spacing: 0.4px;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+
+    /* 5. сетка инструментов в виде тегов */
+    .tags-section {
+      background: #0f2835;
+      border-radius: 60px;
+      padding: 50px 50px;
+      margin: 40px 0;
+      border: 1px solid #af975a;
+    }
+
+    .tags-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #f3d9a0;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .tag {
+      background: #1d3d4b;
+      border: 1.5px solid #cbaa60;
+      padding: 14px 30px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #f2e3c6;
+      transition: 0.2s;
+      box-shadow: 0 6px 12px #00000030;
+    }
+
+    .tag:hover {
+      background: #2a5b6e;
+      border-color: #ebc477;
+      transform: scale(1.04);
+      color: #fff8e0;
+    }
+
+    /* визуальная иерархия — крупные цифры, блок статистики яркий */
+    .stats-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      background: #0f2631;
+      border-radius: 50px;
+      padding: 45px 50px;
+      margin: 50px 0 40px;
+      border: 1px solid #dbb462;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, #f5dc9c, #e0b054);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      color: #b3cfdd;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    /* типографика для текста миссии, цели */
+    .text-block {
+      font-size: 1.2rem;
+      color: #d0e1e9;
+      max-width: 1000px;
+      margin: 30px 0;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 35px 40px;
+      border-radius: 50px;
+      border-left: 8px solid #dbb05c;
+    }
+
+    .text-block strong {
+      color: #f5d58c;
+      font-weight: 600;
+    }
+
+    .accent-quote {
+      background: #102f3d;
+      padding: 35px 45px;
+      border-radius: 80px 20px 80px 20px;
+      border: 2px solid #d1a952;
+      font-size: 1.2rem;
+      margin: 30px 0;
+    }
+
+    /* адаптивность */
+    @media (max-width: 700px) {
+      .section {
+        padding: 50px 0;
+      }
+      .stats-banner {
+        flex-direction: column;
+        padding: 30px 25px;
+      }
+      .gradient-title {
+        font-size: 2.5rem;
+      }
+      .tags-section {
+        padding: 30px 20px;
+      }
+      .case-block h4 {
+        font-size: 1.7rem;
+      }
+      .text-block {
+        padding: 25px;
+      }
+    }
+
+    /* дополнительно: яркие вставки, hr */
+    hr.gold {
+      border: none;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #e2b758, #eec272, transparent);
+      margin: 50px 0;
+    }
+
+    .logo-intro {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .logo-pre {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #e6c27a;
+    }
+
+    .logo-pre small {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #adc9d7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- шапка с ярким логотипом и заголовком -->
+    <div class="section" style="padding-bottom: 20px;">
+      <div class="logo-intro">
+        <span class="logo-pre">INTECH <small>construction</small></span>
+      </div>
+      <!-- градиентный заголовок с прозрачностью -->
+      <h1 class="gradient-title">
+        Эксперт в&nbsp;реставрации <br>и сохранении памятников
+      </h1>
+      <div class="subhead">
+        Весь комплекс строительно-монтажных и проектных работ. На рынке с 2007 года.
+        Выполнено проектов на сумму превышающую 10 млрд рублей.
+      </div>
+
+      <!-- яркий статистический блок (акцент) -->
+      <div class="stats-banner">
+        <div class="stat-item">
+          <div class="stat-number">18+ лет</div>
+          <div class="stat-label">на рынке сложного инжиниринга</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10+ млрд ₽</div>
+          <div class="stat-label">портфель реализованных проектов</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">40+</div>
+          <div class="stat-label">объектов исторического значения</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- блок с описанием подхода (текст из брифа) -->
+    <div class="section" style="padding-top: 0;">
+      <div class="text-block">
+        <p>🏛️ <strong>Более 18 лет</strong> мы реализуем технически сложные проекты, объединяя традиции реставрации с передовыми инженерными решениями. Наш подход базируется на жизненном цикле объекта: от высокоточных инженерных изысканий и проектирования до капитального строительства и бережного восстановления памятников культурного наследия.</p>
+        <p style="margin-top: 25px;">Собственная многопрофильная команда инженеров, изыскателей и реставраторов высшей квалификации гарантирует безупречное исполнение государственных и коммерческих контрактов любого уровня сложности.</p>
+      </div>
+    </div>
+
+    <!-- 2. Карточки навыков (анимация) -->
+    <div class="section section-light">
+      <h2 class="gradient-title" style="font-size: 2.8rem;">Ключевые компетенции</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🔍</div>
+          <h3>Изыскания</h3>
+          <p>Геодезия, геология, историко-культурная экспертиза — высокая точность</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">✍️</div>
+          <h3>Проектирование</h3>
+          <p>Реставрационные проекты, адаптация, BIM-моделирование</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🏛️</div>
+          <h3>Реставрация</h3>
+          <p>Памятники архитектуры, музеи, исторические здания</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <h3>СМР</h3>
+          <p>Строительно-монтажные работы, усиление конструкций, инженерия</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Портфолио / кейсы (правило 4) -->
+    <div class="section">
+      <h2 class="gradient-title" style="font-size: 3rem;">Портфолио</h2>
+      <div class="cases-grid">
+        <div class="case-block">
+          <span class="badge-case">историческое наследие</span>
+          <h4>40+ объектов</h4>
+          <p>Восстановлено более 40 объектов различной сложности исторического значения и административного направления.</p>
+        </div>
+        <div class="case-block">
+          <span class="badge-case">заказчики</span>
+          <h4>Госсектор</h4>
+          <p>СПБГПУ, СПБАГУ, ЗАО "КТСП", АО "МОРПОРТ", Музейное агентство ГБУК ЛО, Музей истории Кронштадта, ФКР по г. СПб, ФКР ЛО и другие.</p>
+        </div>
+        <div class="case-block">
+          <span class="badge-case">финансовый результат</span>
+          <h4>>10 млрд ₽</h4>
+          <p>Общая стоимость выполненных проектов. За последние годы построили и восстановили огромное количество объектов.</p>
+        </div>
+      </div>
+
+      <!-- дополнительный акцент: экспертный капитал -->
+      <div style="background: #0e2837; border-radius: 40px; padding: 30px 40px; margin: 45px 0 20px; border: 1px solid #c6a44c;">
+        <p style="font-size: 1.4rem; color: #eedbaa;">👥 <strong>Экспертный капитал:</strong> штатная команда специалистов с уникальными допусками. Инженеры, реставраторы, проектировщики высшей квалификации.</p>
+      </div>
+    </div>
+
+    <!-- Миссия и фокус (текст заказчика) -->
+    <div class="section section-light">
+      <h2 class="gradient-title" style="font-size: 2.6rem;">Миссия</h2>
+      <div class="accent-quote">
+        <p style="font-size: 1.4rem;"><strong>Создание комфортных, цивилизованных условий для жизни и деятельности клиентов.</strong> Мы ставим в приоритет высокое качество работ, обязательность выполнения всех пунктов контракта, заботу о благе каждого российского гражданина, компании, организации.</p>
+      </div>
+      <p style="color: #bdd7e4; font-size: 1.2rem; margin: 20px 0 0 10px;">Полный цикл: изыскания → проектирование → СМР → реставрация. Построили и восстановили огромное количество объектов, среди которых присутствуют объекты исторического значения.</p>
+    </div>
+
+    <!-- 5. Сетка инструментов в виде тегов (яркая) -->
+    <div class="tags-section">
+      <div class="tags-title">
+        <span>⚡ Инструменты и специализации</span>
+      </div>
+      <div class="tags-grid">
+        <span class="tag">Реставрация памятников</span>
+        <span class="tag">Инженерные изыскания</span>
+        <span class="tag">BIM / ТИМ</span>
+        <span class="tag">Историко-культурная экспертиза</span>
+        <span class="tag">Усиление фундаментов</span>
+        <span class="tag">Фасадные работы</span>
+        <span class="tag">Музейное оборудование</span>
+        <span class="tag">3D-лазерное сканирование</span>
+        <span class="tag">Архитектурный надзор</span>
+        <span class="tag">Сметное нормирование</span>
+        <span class="tag">Реставрация лепнины</span>
+        <span class="tag">Гидроизоляция</span>
+      </div>
+    </div>
+
+    <!-- повтор важной статистики + 18+ лет на рынке, яркий блок -->
+    <hr class="gold">
+    <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: center; margin: 40px 0;">
+      <div style="max-width: 550px;">
+        <h3 class="gradient-title" style="font-size: 2.2rem;">18+ лет сложного инжиниринга</h3>
+        <p style="color: #b6d3e0; font-size: 1.15rem;">За нашими плечами десятки объектов промышленного, гражданского и исторического назначения.</p>
+      </div>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <span style="background: #cbaa51; color: #0b1c26; padding: 15px 30px; border-radius: 50px; font-weight: 700;">🏆 более 40 объектов</span>
+        <span style="background: #1b4455; color: #f2ddb3; padding: 15px 30px; border-radius: 50px; border: 1px solid #e4b95b;">10+ млрд руб.</span>
+      </div>
+    </div>
+    <hr class="gold">
+
+    <!-- footer / год основания, компания -->
+    <div style="padding: 30px 0 60px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; color: #aac2cf; border-top: 1px solid #836e38; margin-top: 30px;">
+      <span>© INTECH construction — реставрация, строительство, инжиниринг</span>
+      <span style="background: #1f3f4b; padding: 8px 22px; border-radius: 40px; color: #ebd6a4;">с 2007 года</span>
+    </div>
+  </div>
+  <!-- container end -->
+</body>
+</html>
